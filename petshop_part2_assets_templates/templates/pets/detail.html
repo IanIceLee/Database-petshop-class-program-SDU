@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ pet.pet_name or pet.pet_id }}{% endblock %}
+{% block content %}
+<div class="card" style="display:flex;gap:28px;max-width:880px">
+  <img src="{{ url_for('static', filename=pet.image_path or 'img/placeholder.png') }}" style="width:340px;height:340px;object-fit:cover;border-radius:10px">
+  <div>
+    <h1>{{ pet.pet_name or pet.pet_id }}</h1>
+    <p>编号：{{ pet.pet_id }} · 品种：{{ pet.breed_name }} · 分类：{{ pet.category_name }}</p>
+    <p>月龄：{{ pet.age_months }} · 性别：{{ pet.gender }}</p>
+    <p class="price" style="font-size:24px">¥{{ '%.2f'|format(pet.price) }}</p>
+    <p>状态：<span class="badge">{{ pet.status }}</span></p>
+    {% if role in ['STAFF','ADMIN'] %}<p style="color:#666">健康备注：{{ pet.health_note or '无' }}</p>{% endif %}
+    {% if role == 'CUSTOMER' and pet.status == '在售' and not has_order %}
+      <form method="post" action="{{ url_for('orders.buy', pet_id=pet.pet_id) }}">
+        <button class="btn" type="submit">立即购买</button>
+      </form>
+    {% elif role == 'CUSTOMER' and has_order %}
+      <p style="color:#888">该宠物已有订单记录</p>
+    {% elif not role %}
+      <p><a href="{{ url_for('auth.login') }}">登录后可购买</a></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

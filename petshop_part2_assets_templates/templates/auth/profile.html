@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}个人资料{% endblock %}
+{% block content %}
+<h1>个人资料</h1>
+<div class="card" style="max-width:560px">
+<form method="post">
+  <div class="field"><label>用户名</label><input value="{{ user.username }}" disabled></div>
+  <div class="field"><label>角色</label><input value="{{ user.role }}" disabled></div>
+  <div class="field"><label>姓名</label><input name="real_name" value="{{ user.real_name or '' }}" required></div>
+  <div class="field"><label>电话</label><input name="phone" value="{{ user.phone or '' }}"></div>
+  <button class="btn" type="submit">保存</button>
+</form>
+</div>
+{% endblock %}

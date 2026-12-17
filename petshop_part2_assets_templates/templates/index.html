@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}首页{% endblock %}
+{% block content %}
+<h1>欢迎来到智能宠物店 🐾</h1>
+<p style="color:#666;margin-bottom:20px">在售宠物一览。支持按品种、价格、年龄、状态筛选，也可以上传图片找相似宠物。</p>
+<div class="grid">
+{% for p in pets %}
+  <div class="card pet-card">
+    <a href="{{ url_for('public.detail', pet_id=p.pet_id) }}">
+      <img src="{{ url_for('static', filename=p.image_path or 'img/placeholder.png') }}" alt="{{ p.pet_name }}">
+    </a>
+    <div class="meta">
+      <div class="name">{{ p.pet_name or p.pet_id }} <span class="badge">{{ p.status }}</span></div>
+      <div style="color:#777;font-size:13px">{{ p.breed_name }} · {{ p.age_months }}个月 · {{ p.gender }}</div>
+      <div class="price">¥{{ '%.2f'|format(p.price) }}</div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

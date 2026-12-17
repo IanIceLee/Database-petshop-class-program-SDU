@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}宠物列表{% endblock %}
+{% block content %}
+<h1>宠物列表 <small style="font-size:14px;color:#888">共 {{ total }} 只</small></h1>
+<form class="filters" method="get">
+  <div><label>分类</label><select name="category_id"><option value="">全部</option>
+    {% for c in cats %}<option value="{{c.category_id}}" {% if args.get('category_id')==c.category_id|string %}selected{% endif %}>{{c.category_name}}</option>{% endfor %}</select></div>
+  <div><label>品种</label><select name="breed_id"><option value="">全部</option>
+    {% for b in breeds %}<option value="{{b.breed_id}}" {% if args.get('breed_id')==b.breed_id|string %}selected{% endif %}>{{b.breed_name}}</option>{% endfor %}</select></div>
+  <div><label>状态</label>
+    {% if role in ['STAFF','ADMIN'] %}
+    <select name="status">{% for s in ['在售','已售','下架','全部'] %}<option value="{{s}}" {% if status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select>
+    {% else %}<input value="在售（仅可浏览在售）" disabled>{% endif %}
+  </div>
+  <div><label>最低价</label><input type="number" name="min_price" value="{{args.get('min_price','')}}"></div>
+  <div><label>最高价</label><input type="number" name="max_price" value="{{args.get('max_price','')}}"></div>
+  <div><label>最低月龄</label><input type="number" name="min_age" value="{{args.get('min_age','')}}"></div>
+  <div><label>最高月龄</label><input type="number" name="max_age" value="{{args.get('max_age','')}}"></div>
+  <button class="btn" type="submit">筛选</button>
+</form>
+<div class="grid">
+{% for p in pets %}
+  <div class="card pet-card">
+    <a href="{{ url_for('public.detail', pet_id=p.pet_id) }}">
+      <img src="{{ url_for('static', filename=p.image_path or 'img/placeholder.png') }}" alt="">
+    </a>
+    <div class="meta">
+      <div class="name">{{ p.pet_name or p.pet_id }}
+        <span class="badge {% if p.status=='已售' %}sold{% elif p.status=='下架' %}off{% endif %}">{{ p.status }}</span>
+      </div>
+      <div style="color:#777;font-size:13px">{{ p.breed_name }} · {{ p.age_months }}个月 · {{ p.gender }}</div>
+      <div class="price">¥{{ '%.2f'|format(p.price) }}</div>
+    </div>
+  </div>
+{% else %}<p>没有符合条件的宠物。</p>{% endfor %}
+</div>
+{% if pages > 1 %}<div style="margin-top:20px">
+  {% for i in range(1,pages+1) %}<a class="btn ghost sm" href="?page={{i}}">{{i}}</a> {% endfor %}
+</div>{% endif %}
+{% endblock %}

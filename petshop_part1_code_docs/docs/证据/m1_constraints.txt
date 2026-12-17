@@ -1,0 +1,14 @@
+M1 约束实测
+PASS	schema.sql 一键建表	6 表 + 视图 + 索引全部创建成功
+PASS	负价格被拒	OperationalError: (3819, 'check constraint violated')
+PASS	非法性别被拒	OperationalError: (3819, 'check constraint violated')
+PASS	负月龄被拒	OperationalError: (3819, 'check constraint violated')
+PASS	重复品种名被拒	IntegrityError: (1062, "Duplicate entry '测试品种' for key 'breed_name'")
+PASS	不存在 breed_id 被拒	IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails')
+PASS	非法角色被拒	OperationalError: (3819, 'check constraint violated')
+PASS	有效单第一条成功	ok
+PASS	重复有效单被拒	IntegrityError: (1062, "Duplicate entry 'TPET-1' for key 'uk_order_active'")
+PASS	第一条取消单成功	ok
+PASS	第二条取消单也成功（双 NULL）	ok
+PASS	取消后重购成功	ok
+PASS	取消重购循环后结构正确	orders 共 4 条（1 有效 + 3 NULL，重复有效单未插入）

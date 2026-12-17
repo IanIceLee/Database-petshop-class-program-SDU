@@ -1,0 +1,9 @@
+M2 自检
+PASS	数据规模	{'pets': 30, 'vecs': 29, 'sold': 2, 'active_orders': 2, 'cancelled': 1, 'users': 13}
+PASS	映射 P001	布偶猫 → Top1=P001 d=0.0000
+PASS	映射 P006	英国短毛猫 → Top1=P006 d=0.0000
+PASS	映射 P011	暹罗猫 → Top1=P011 d=0.0000
+PASS	映射 P021	萨摩耶 → Top1=P021 d=0.0000
+PASS	映射 P029	吉娃娃 → Top1=P029 d=0.0000
+PASS	5 组映射全部正确	原图 Top-1 必须是自身
+PASS	init_data.sql 导出完整	12464 字符，含 5 张表

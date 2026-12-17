@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>以图搜图</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/orders">我的订单</a>
+      
+      <span class="user">alice（CUSTOMER）</span>
+      <a href="/logout">退出</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+      <div class="flash message">欢迎，alice</div>
+    
+  
+  
+<h1>以图搜图</h1>
+<p style="color:#666;margin-bottom:16px">上传一张猫或狗的图片，查找店内外观相似的宠物。结果直接关联宠物业务数据。</p>
+<div class="card" style="max-width:760px;margin-bottom:20px">
+<form method="post" enctype="multipart/form-data">
+  <div class="field"><label>选择图片（JPG/PNG，≤5MB）</label><input type="file" name="image" accept=".jpg,.jpeg,.png" required></div>
+  <div class="filters" style="margin-bottom:12px">
+    <div><label>分类</label><select name="category_id"><option value="">全部</option>
+      <option value="1">猫</option><option value="2">狗</option></select></div>
+    <div><label>品种</label><select name="breed_id"><option value="">全部</option>
+      <option value="1">布偶猫</option><option value="2">英国短毛猫</option><option value="3">缅因猫</option><option value="4">波斯猫</option><option value="5">暹罗猫</option><option value="6">孟加拉豹猫</option><option value="7">比格犬</option><option value="8">巴哥犬</option><option value="9">萨摩耶</option><option value="10">博美犬</option><option value="11">柴犬</option><option value="12">吉娃娃</option></select></div>
+    <div><label>状态</label>
+      <input value="在售（仅可浏览）" disabled>
+    </div>
+    <div><label>最低价</label><input type="number" name="min_price"></div>
+    <div><label>最高价</label><input type="number" name="max_price"></div>
+    <button class="btn" type="submit">搜索</button>
+  </div>
+</form>
+</div>
+
+<p>查询图：<img src="/static/uploads/b4a5ba11275547f8bfed004e095f11b5.jpg" style="width:120px;height:120px;object-fit:cover;border-radius:6px;vertical-align:middle"></p>
+<h2>相似宠物（10 条）</h2>
+
+<div class="result-card">
+  <img src="/static/pets/P005.jpg" alt="">
+  <div>
+    <div><a href="/pets/P005" style="font-weight:600">可乐</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">英国短毛猫 · 猫 · 18个月 · 公</div>
+    <div class="price">¥3247.37</div>
+    <div class="dist">距离 d = 0.4359</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P004.jpg" alt="">
+  <div>
+    <div><a href="/pets/P004" style="font-weight:600">团团</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">英国短毛猫 · 猫 · 3个月 · 母</div>
+    <div class="price">¥4852.74</div>
+    <div class="dist">距离 d = 0.5004</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P010.jpg" alt="">
+  <div>
+    <div><a href="/pets/P010" style="font-weight:600">点点</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">波斯猫 · 猫 · 12个月 · 母</div>
+    <div class="price">¥4197.97</div>
+    <div class="dist">距离 d = 0.5118</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P006.jpg" alt="">
+  <div>
+    <div><a href="/pets/P006" style="font-weight:600">阿福</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">英国短毛猫 · 猫 · 24个月 · 母</div>
+    <div class="price">¥5954.33</div>
+    <div class="dist">距离 d = 0.5188</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P001.jpg" alt="">
+  <div>
+    <div><a href="/pets/P001" style="font-weight:600">米粒</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">布偶猫 · 猫 · 3个月 · 公</div>
+    <div class="price">¥7084.56</div>
+    <div class="dist">距离 d = 0.5285</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P015.jpg" alt="">
+  <div>
+    <div><a href="/pets/P015" style="font-weight:600">小宝</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">孟加拉豹猫 · 猫 · 36个月 · 公</div>
+    <div class="price">¥10628.08</div>
+    <div class="dist">距离 d = 0.5520</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P013.jpg" alt="">
+  <div>
+    <div><a href="/pets/P013" style="font-weight:600">糖糖</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">暹罗猫 · 猫 · 6个月 · 公</div>
+    <div class="price">¥2932.24</div>
+    <div class="dist">距离 d = 0.5563</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P011.jpg" alt="">
+  <div>
+    <div><a href="/pets/P011" style="font-weight:600">豆豆</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">暹罗猫 · 猫 · 18个月 · 公</div>
+    <div class="price">¥3347.64</div>
+    <div class="dist">距离 d = 0.5660</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P007.jpg" alt="">
+  <div>
+    <div><a href="/pets/P007" style="font-weight:600">点点</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">缅因猫 · 猫 · 36个月 · 公</div>
+    <div class="price">¥7963.54</div>
+    <div class="dist">距离 d = 0.5690</div>
+  </div>
+</div>
+
+<div class="result-card">
+  <img src="/static/pets/P009.jpg" alt="">
+  <div>
+    <div><a href="/pets/P009" style="font-weight:600">可乐</a>
+      <span class="badge ">在售</span></div>
+    <div style="color:#666">波斯猫 · 猫 · 6个月 · 公</div>
+    <div class="price">¥5656.33</div>
+    <div class="dist">距离 d = 0.5742</div>
+  </div>
+</div>
+
+
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>

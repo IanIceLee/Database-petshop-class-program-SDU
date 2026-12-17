@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>统计看板</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/orders">我的订单</a>
+      
+        <a href="/admin">后台管理</a>
+      
+      <span class="user">admin（ADMIN）</span>
+      <a href="/logout">退出</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+  
+  
+<h1>统计看板</h1>
+<h2>品种分布与在售数量</h2>
+<table><thead><tr><th>分类</th><th>品种</th><th>总数</th><th>在售</th><th>均价</th></tr></thead><tbody>
+<tr><td>猫</td><td>英国短毛猫</td><td>3</td><td>3</td><td>¥4685</td></tr><tr><td>狗</td><td>比格犬</td><td>3</td><td>3</td><td>¥3327</td></tr><tr><td>狗</td><td>萨摩耶</td><td>3</td><td>3</td><td>¥3583</td></tr><tr><td>狗</td><td>博美犬</td><td>3</td><td>3</td><td>¥3825</td></tr><tr><td>猫</td><td>缅因猫</td><td>2</td><td>2</td><td>¥8304</td></tr><tr><td>猫</td><td>波斯猫</td><td>2</td><td>2</td><td>¥4927</td></tr><tr><td>猫</td><td>暹罗猫</td><td>3</td><td>2</td><td>¥3292</td></tr><tr><td>猫</td><td>孟加拉豹猫</td><td>2</td><td>2</td><td>¥12657</td></tr><tr><td>狗</td><td>柴犬</td><td>2</td><td>2</td><td>¥7304</td></tr><tr><td>狗</td><td>吉娃娃</td><td>2</td><td>2</td><td>¥3380</td></tr><tr><td>猫</td><td>布偶猫</td><td>3</td><td>1</td><td>¥8119</td></tr><tr><td>狗</td><td>巴哥犬</td><td>2</td><td>1</td><td>¥3797</td></tr>
+</tbody></table>
+<h2>客户消费排行</h2>
+<table><thead><tr><th>客户</th><th>姓名</th><th>订单数</th><th>消费额</th></tr></thead><tbody>
+<tr><td>bob</td><td>bob</td><td>1</td><td>¥8371.08</td></tr><tr><td>alice</td><td>alice</td><td>1</td><td>¥7084.56</td></tr><tr><td>carol</td><td>carol</td><td>1</td><td>¥3597.27</td></tr>
+</tbody></table>
+<h2>订单状态统计</h2>
+<table><thead><tr><th>状态</th><th>数量</th></tr></thead><tbody>
+<tr><td>已取消</td><td>2</td></tr><tr><td>有效</td><td>3</td></tr>
+</tbody></table>
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>

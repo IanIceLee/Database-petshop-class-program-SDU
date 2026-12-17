@@ -1,0 +1,15 @@
+query,true_breed,top3_breeds,same_in_top3,hit
+q01_ragdoll.jpg,布偶猫,英国短毛猫|英国短毛猫|布偶猫,1,True
+q02_british_shorthair.jpg,英国短毛猫,英国短毛猫|英国短毛猫|波斯猫,2,True
+q03_maine_coon.jpg,缅因猫,缅因猫|布偶猫|暹罗猫,1,True
+q04_persian.jpg,波斯猫,波斯猫|英国短毛猫|英国短毛猫,1,True
+q05_siamese.jpg,暹罗猫,暹罗猫|布偶猫|暹罗猫,2,True
+q06_bengal.jpg,孟加拉豹猫,布偶猫|缅因猫|英国短毛猫,0,False
+q07_beagle.jpg,比格犬,比格犬|比格犬|比格犬,3,True
+q08_pug.jpg,巴哥犬,巴哥犬|博美犬|巴哥犬,2,True
+q09_samoyed.jpg,萨摩耶,萨摩耶|萨摩耶|萨摩耶,3,True
+q10_pomeranian.jpg,博美犬,博美犬|博美犬|萨摩耶,2,True
+q11_shiba_inu.jpg,柴犬,博美犬|柴犬|萨摩耶,1,True
+q12_chihuahua.jpg,吉娃娃,吉娃娃|比格犬|博美犬,1,True
+# Top-3 同品种命中率: 11/12 = 91.7%
+# 并发下单 pet=P004: ['OK', 'FAIL:BizError:该宠物已售出或不可购买'], 有效订单数=1

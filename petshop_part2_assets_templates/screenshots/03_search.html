@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>以图搜图</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/login">登录</a>
+      <a href="/register">注册</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+  
+  
+<h1>以图搜图</h1>
+<p style="color:#666;margin-bottom:16px">上传一张猫或狗的图片，查找店内外观相似的宠物。结果直接关联宠物业务数据。</p>
+<div class="card" style="max-width:760px;margin-bottom:20px">
+<form method="post" enctype="multipart/form-data">
+  <div class="field"><label>选择图片（JPG/PNG，≤5MB）</label><input type="file" name="image" accept=".jpg,.jpeg,.png" required></div>
+  <div class="filters" style="margin-bottom:12px">
+    <div><label>分类</label><select name="category_id"><option value="">全部</option>
+      <option value="1">猫</option><option value="2">狗</option><option value="1000001">测试分类-de9d0d</option></select></div>
+    <div><label>品种</label><select name="breed_id"><option value="">全部</option>
+      <option value="1">布偶猫</option><option value="2">英国短毛猫</option><option value="3">缅因猫</option><option value="4">波斯猫</option><option value="5">暹罗猫</option><option value="6">孟加拉豹猫</option><option value="7">比格犬</option><option value="8">巴哥犬</option><option value="9">萨摩耶</option><option value="10">博美犬</option><option value="11">柴犬</option><option value="12">吉娃娃</option></select></div>
+    <div><label>状态</label>
+      <input value="在售（仅可浏览）" disabled>
+    </div>
+    <div><label>最低价</label><input type="number" name="min_price"></div>
+    <div><label>最高价</label><input type="number" name="max_price"></div>
+    <button class="btn" type="submit">搜索</button>
+  </div>
+</form>
+</div>
+
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>

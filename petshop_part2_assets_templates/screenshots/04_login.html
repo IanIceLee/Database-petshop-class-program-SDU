@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 智能宠物店</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/login">登录</a>
+      <a href="/register">注册</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+  
+  
+<h1>登录</h1>
+<div class="card" style="max-width:440px">
+<form method="post">
+  <div class="field"><label>用户名</label><input name="username" required autofocus></div>
+  <div class="field"><label>密码</label><input type="password" name="password" required></div>
+  <button class="btn" type="submit">登录</button>
+</form>
+<p style="margin-top:12px;color:#666;font-size:13px">
+还没有账号？<a href="/register">立即注册</a>
+</p>
+<p style="margin-top:12px;color:#666;font-size:13px">
+测试账号：admin/admin123（管理员）· staff/staff123（店员）· alice/123456（客户）
+</p>
+</div>
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>

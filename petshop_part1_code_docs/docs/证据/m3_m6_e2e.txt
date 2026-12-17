@@ -1,0 +1,20 @@
+端到端验证
+PASS	未登录访问后台跳登录	status=302
+PASS	客户访问后台 403	status=403
+PASS	客户访问他人订单详情 403	order=1 status=403
+PASS	客户取消他人订单 403	status=403
+PASS	客户列表强制在售	客户无法从列表看到已售宠物（服务端改写）
+PASS	客户以图搜图 200	status=200
+PASS	员工可按已售筛选	status=200
+PASS	后台直改已售被拒 E1008	status=409
+PASS	STAFF 删除宠物被拒	status=403
+PASS	下单成功且状态变已售	P001: status=已售 active=1
+PASS	已售宠物重复下单被拒	status=409
+PASS	取消后宠物回在售且订单保留	pet=在售 order=已取消
+PASS	取消后重购成功且旧单可查	总订单=2 有效=1
+PASS	统计看板 200	status=200
+PASS	后台订单页（4表JOIN）200	status=200
+PASS	后台新增分类 200	status=200
+PASS	后台新增重复客户 E4001	status=409
+PASS	后台编辑客户资料生效	real_name=爱丽丝改 phone=13900000000
+PASS	坏图片被拒 E2003	status=400

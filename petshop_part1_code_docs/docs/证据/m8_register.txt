@@ -1,0 +1,17 @@
+注册与客户录入验证  时间=2026-12-10T19:24:02
+PASS	注册页可访问	status=200
+PASS	合法注册返回 302	status=302
+PASS	入库字段正确且密码为哈希	role=CUSTOMER status=正常
+PASS	注册后自动登录	session.username=register_test role=CUSTOMER
+PASS	自动登录后可访问个人资料	status=200
+PASS	已登录访问注册页跳 /me	status=302 location=/me
+PASS	重复用户名被拒 409	status=409
+PASS	用户名含数字被拒 400	status=400
+PASS	用户名含中文被拒 400	status=400
+PASS	用户名过短被拒 400	status=400
+PASS	两次密码不一致被拒 400	status=400
+PASS	密码过短被拒 400	status=400
+PASS	表单注入 role=ADMIN 仍落库 CUSTOMER	status=302 role=CUSTOMER
+PASS	后台新增重复客户返回 409	status=409
+PASS	后台编辑客户资料成功	real_name=爱丽丝改 phone=13900000000
+PASS	清理后用户数复原为 13	users=13

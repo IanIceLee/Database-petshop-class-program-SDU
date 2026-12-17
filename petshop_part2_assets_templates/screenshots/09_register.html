@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册 · 智能宠物店</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/login">登录</a>
+      <a href="/register">注册</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+  
+  
+<h1>注册</h1>
+<div class="card" style="max-width:440px">
+<form method="post" novalidate>
+  <div class="field">
+    <label for="username">用户名</label>
+    <input id="username" name="username" value="" required autofocus
+           autocomplete="username" placeholder="例如 alice 或 alice_pet">
+    <div class="hint" id="h_username">2~20 位，仅限英文字母和 _ - .</div>
+  </div>
+  <div class="field">
+    <label for="password">密码</label>
+    <input id="password" type="password" name="password" required autocomplete="new-password">
+    <div class="hint" id="h_password">至少 6 位</div>
+  </div>
+  <div class="field">
+    <label for="password2">确认密码</label>
+    <input id="password2" type="password" name="password2" required autocomplete="new-password">
+    <div class="hint" id="h_password2">再输入一次密码</div>
+  </div>
+  <div class="field">
+    <label for="real_name">姓名（选填）</label>
+    <input id="real_name" name="real_name" value="" autocomplete="name">
+    <div class="hint" id="h_real_name">最长 64 字</div>
+  </div>
+  <div class="field">
+    <label for="phone">电话（选填）</label>
+    <input id="phone" name="phone" value="" autocomplete="tel" inputmode="numeric">
+    <div class="hint" id="h_phone">选填，6~20 位数字</div>
+  </div>
+  <button class="btn" type="submit">注册</button>
+</form>
+<p style="margin-top:16px;color:#666;font-size:13px">
+已有账号？<a href="/login">去登录</a>
+</p>
+</div>
+<script>
+(function () {
+  var BASE = {
+    h_username: "2~20 位，仅限英文字母和 _ - .",
+    h_password: "至少 6 位",
+    h_password2: "再输入一次密码",
+    h_real_name: "最长 64 字",
+    h_phone: "选填，6~20 位数字"
+  };
+  var USER_RE = /^[A-Za-z_.-]{2,20}$/;
+  var PHONE_RE = /^\d{6,20}$/;
+
+  function mark(id, ok, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = "hint" + (ok === null ? "" : (ok ? " ok" : " err"));
+    el.textContent = ok === null ? BASE[id] : msg;
+  }
+
+  var u = document.getElementById("username");
+  u.addEventListener("input", function () {
+    var v = u.value.trim();
+    if (!v) { mark("h_username", null); return; }
+    if (v.length < 2 || v.length > 20) { mark("h_username", false, "用户名需 2~20 位"); return; }
+    if (!USER_RE.test(v)) { mark("h_username", false, "只能用英文字母和 _ - ."); return; }
+    mark("h_username", true, "格式正确");
+  });
+
+  var p = document.getElementById("password");
+  p.addEventListener("input", function () {
+    var v = p.value;
+    if (!v) { mark("h_password", null); }
+    else if (v.length < 6) { mark("h_password", false, "密码至少 6 位"); }
+    else if (v.length > 128) { mark("h_password", false, "密码最长 128 位"); }
+    else { mark("h_password", true, "密码长度符合要求"); }
+  });
+
+  var p2 = document.getElementById("password2");
+  p2.addEventListener("input", function () {
+    if (!p2.value) { mark("h_password2", null); }
+    else if (p2.value !== p.value) { mark("h_password2", false, "两次输入的密码不一致"); }
+    else { mark("h_password2", true, "两次输入一致"); }
+  });
+
+  var rn = document.getElementById("real_name");
+  rn.addEventListener("input", function () {
+    if (rn.value.length > 64) { mark("h_real_name", false, "姓名最长 64 字"); }
+    else { mark("h_real_name", null); }
+  });
+
+  var ph = document.getElementById("phone");
+  ph.addEventListener("input", function () {
+    var v = ph.value.trim();
+    if (!v) { mark("h_phone", null); }
+    else if (!PHONE_RE.test(v)) { mark("h_phone", false, "电话需为 6~20 位数字"); }
+    else { mark("h_phone", true, "电话格式正确"); }
+  });
+})();
+</script>
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>

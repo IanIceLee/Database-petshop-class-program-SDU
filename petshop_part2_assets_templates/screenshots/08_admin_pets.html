@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宠物管理</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/orders">我的订单</a>
+      
+        <a href="/admin">后台管理</a>
+      
+      <span class="user">admin（ADMIN）</span>
+      <a href="/logout">退出</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+  
+  
+<h1>宠物管理 <a class="btn" href="/admin/pets/new">新增宠物</a></h1>
+<table><thead><tr><th>编号</th><th>昵称</th><th>品种</th><th>价格</th><th>状态</th><th>操作</th></tr></thead><tbody>
+<tr><td>P001</td><td>米粒</td><td>布偶猫</td><td>¥7084.56</td><td>已售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P001/edit">编辑/换图</a>
+
+
+<form class="inline" method="post" action="/admin/pets/P001/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P002</td><td>糖糖</td><td>布偶猫</td><td>¥8900.29</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P002/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P002/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P002/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P003</td><td>点点</td><td>布偶猫</td><td>¥8371.08</td><td>已售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P003/edit">编辑/换图</a>
+
+
+<form class="inline" method="post" action="/admin/pets/P003/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P004</td><td>团团</td><td>英国短毛猫</td><td>¥4852.74</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P004/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P004/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P004/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P005</td><td>可乐</td><td>英国短毛猫</td><td>¥3247.37</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P005/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P005/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P005/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P006</td><td>阿福</td><td>英国短毛猫</td><td>¥5954.33</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P006/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P006/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P006/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P007</td><td>点点</td><td>缅因猫</td><td>¥7963.54</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P007/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P007/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P007/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P008</td><td>点点</td><td>缅因猫</td><td>¥8644.43</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P008/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P008/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P008/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P009</td><td>可乐</td><td>波斯猫</td><td>¥5656.33</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P009/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P009/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P009/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P010</td><td>点点</td><td>波斯猫</td><td>¥4197.97</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P010/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P010/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P010/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P011</td><td>豆豆</td><td>暹罗猫</td><td>¥3347.64</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P011/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P011/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P011/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P012</td><td>可乐</td><td>暹罗猫</td><td>¥3597.27</td><td>已售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P012/edit">编辑/换图</a>
+
+
+<form class="inline" method="post" action="/admin/pets/P012/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P013</td><td>糖糖</td><td>暹罗猫</td><td>¥2932.24</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P013/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P013/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P013/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P014</td><td>可乐</td><td>孟加拉豹猫</td><td>¥14686.02</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P014/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P014/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P014/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P015</td><td>小宝</td><td>孟加拉豹猫</td><td>¥10628.08</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P015/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P015/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P015/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P016</td><td>豆豆</td><td>比格犬</td><td>¥3382.62</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P016/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P016/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P016/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P017</td><td>阿福</td><td>比格犬</td><td>¥2964.62</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P017/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P017/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P017/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P018</td><td>团团</td><td>比格犬</td><td>¥3633.33</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P018/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P018/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P018/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P019</td><td>可乐</td><td>巴哥犬</td><td>¥4277.17</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P019/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P019/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P019/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P020</td><td>小宝</td><td>巴哥犬</td><td>¥3317.45</td><td>下架</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P020/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P020/status">
+<input type="hidden" name="status" value="在售">
+<button class="btn sm" type="submit">上架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P020/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P021</td><td>米粒</td><td>萨摩耶</td><td>¥3149.59</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P021/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P021/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P021/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P022</td><td>团团</td><td>萨摩耶</td><td>¥3116.90</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P022/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P022/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P022/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P023</td><td>点点</td><td>萨摩耶</td><td>¥4481.85</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P023/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P023/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P023/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P024</td><td>小宝</td><td>博美犬</td><td>¥2688.82</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P024/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P024/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P024/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P025</td><td>点点</td><td>博美犬</td><td>¥4384.02</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P025/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P025/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P025/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P026</td><td>团团</td><td>博美犬</td><td>¥4402.72</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P026/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P026/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P026/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P027</td><td>米粒</td><td>柴犬</td><td>¥7336.55</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P027/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P027/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P027/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P028</td><td>阿福</td><td>柴犬</td><td>¥7270.55</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P028/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P028/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P028/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P029</td><td>糖糖</td><td>吉娃娃</td><td>¥3486.22</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P029/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P029/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P029/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr><tr><td>P030</td><td>毛球</td><td>吉娃娃</td><td>¥3272.80</td><td>在售</td>
+<td style="white-space:nowrap">
+<a class="btn ghost sm" href="/admin/pets/P030/edit">编辑/换图</a>
+
+<form class="inline" method="post" action="/admin/pets/P030/status">
+<input type="hidden" name="status" value="下架">
+<button class="btn sm" type="submit">下架</button></form>
+
+
+<form class="inline" method="post" action="/admin/pets/P030/delete"><button class="btn danger sm" type="submit">删除</button></form>
+
+</td></tr></tbody></table>
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>

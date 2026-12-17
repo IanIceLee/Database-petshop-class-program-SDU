@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}登录 · 智能宠物店{% endblock %}
+{% block content %}
+<h1>登录</h1>
+<div class="card" style="max-width:440px">
+<form method="post">
+  <div class="field"><label>用户名</label><input name="username" required autofocus></div>
+  <div class="field"><label>密码</label><input type="password" name="password" required></div>
+  <button class="btn" type="submit">登录</button>
+</form>
+<p style="margin-top:12px;color:#666;font-size:13px">
+还没有账号？<a href="{{ url_for('auth.register') }}">立即注册</a>
+</p>
+<p style="margin-top:12px;color:#666;font-size:13px">
+测试账号：admin/admin123（管理员）· staff/staff123（店员）· alice/123456（客户）
+</p>
+</div>
+{% endblock %}

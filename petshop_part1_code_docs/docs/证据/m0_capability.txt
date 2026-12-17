@@ -1,0 +1,25 @@
+M0 能力清单  时间=2026-11-25T18:12:03
+Python=3.13.12
+ARCH=arm64
+
+connection_options={"user": "root", "unix_socket": "/tmp/pylibseekdb-uds-70960-nbLBVP/run/sql.sock"}
+CLIP dtype=float32, norm=11.2716
+
+支持	基础 DDL	CREATE TABLE probe
+支持	基础 DML	INSERT 两行
+支持	基础查询	((1, 'a'), (2, 'b'))
+支持	CHECK 约束	负价格被拒: OperationalError: (3819, 'check constraint violated')
+支持	外键约束	不存在父键被拒: IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails')
+支持	VIEW	CREATE VIEW: None
+支持	事务 COMMIT/ROLLBACK	提交后 count=1, 回滚后 count=0
+支持	行锁 FOR UPDATE（双连接）	A 已持有 FOR UPDATE 行锁 | B 被阻塞/超时 (10.0s): OperationalError: (1205, 'Lock wait timeout exceeded; try restarting transaction')
+支持	唯一键双 1 被拒	IntegrityError: (1062, "Duplicate entry 'P001-1' for key 'uk'")
+支持	唯一键双 NULL 允许	两条 active_flag=NULL 均插入成功
+支持	取消重购可循环	表内 3 条：1 有效 + 2 条 NULL（重复有效单被拒）
+支持	向量表 VECTOR(512) 同类语法	VECTOR(4) 探针（512 维语法同构）
+支持	向量索引 HNSW	None
+支持	向量新增/替换/删除	新增 d=0.0000, 替换后 d=0.8660, 删除后 count=0
+支持	纯 ANN 走向量索引	|0 |VECTOR INDEX SCAN|vec_probe(idx_vec_probe)|6       |19          |
+支持	JOIN	3 rows
+支持	聚合 GROUP BY	((1, 1), (None, 2))
+支持	CLIP 512 维	shape=(1, 512)

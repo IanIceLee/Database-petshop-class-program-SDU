@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}统计看板{% endblock %}
+{% block content %}
+<h1>统计看板</h1>
+<h2>品种分布与在售数量</h2>
+<table><thead><tr><th>分类</th><th>品种</th><th>总数</th><th>在售</th><th>均价</th></tr></thead><tbody>
+{% for r in by_breed %}<tr><td>{{r.category_name}}</td><td>{{r.breed_name}}</td><td>{{r.total_cnt}}</td><td>{{r.available_cnt}}</td><td>¥{{'%.0f'|format(r.avg_price)}}</td></tr>{% endfor %}
+</tbody></table>
+<h2>客户消费排行</h2>
+<table><thead><tr><th>客户</th><th>姓名</th><th>订单数</th><th>消费额</th></tr></thead><tbody>
+{% for r in by_customer %}<tr><td>{{r.username}}</td><td>{{r.real_name or ''}}</td><td>{{r.order_cnt}}</td><td>¥{{'%.2f'|format(r.total_amount)}}</td></tr>{% endfor %}
+</tbody></table>
+<h2>订单状态统计</h2>
+<table><thead><tr><th>状态</th><th>数量</th></tr></thead><tbody>
+{% for r in by_status %}<tr><td>{{r.status}}</td><td>{{r.n}}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

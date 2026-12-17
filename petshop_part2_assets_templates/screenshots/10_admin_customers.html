@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户管理</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 智能宠物店</a>
+  <nav>
+    <a href="/pets">宠物列表</a>
+    <a href="/search">以图搜图</a>
+    
+      <a href="/orders">我的订单</a>
+      
+        <a href="/admin">后台管理</a>
+      
+      <span class="user">admin（ADMIN）</span>
+      <a href="/logout">退出</a>
+    
+  </nav>
+</header>
+<main class="container">
+  
+    
+      <div class="flash message">欢迎，店长</div>
+    
+  
+  
+<h1>客户管理</h1>
+
+<form class="filters" method="get">
+  <div><label>用户名/手机号</label><input name="kw" value=""></div>
+  <button class="btn" type="submit">查询</button>
+</form>
+
+<div class="card" style="max-width:560px;margin-bottom:20px">
+  <form method="post">
+    <div class="field">
+      <label>新增客户</label>
+      <input name="username" placeholder="用户名" required>
+      <div class="hint">2~20 位，仅限英文字母和 _ - .</div>
+    </div>
+    <div class="field">
+      <label>初始密码</label>
+      <input name="password" required>
+      <div class="hint">至少 6 位，请线下告知客户</div>
+    </div>
+    <div class="field">
+      <label>姓名</label>
+      <input name="real_name">
+    </div>
+    <div class="field">
+      <label>电话</label>
+      <input name="phone" inputmode="numeric">
+      <div class="hint">选填，6~20 位数字</div>
+    </div>
+    <button class="btn" type="submit">新增</button>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>用户名</th><th>姓名</th><th>电话</th><th>状态</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+  
+    <tr>
+      <td>3</td>
+      <td>alice</td>
+      <td>alice</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/3/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="alice">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>4</td>
+      <td>bob</td>
+      <td>bob</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/4/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="bob">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>5</td>
+      <td>carol</td>
+      <td>carol</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/5/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="carol">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>6</td>
+      <td>dave</td>
+      <td>dave</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/6/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="dave">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>7</td>
+      <td>erin</td>
+      <td>erin</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/7/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="erin">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>8</td>
+      <td>frank</td>
+      <td>frank</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/8/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="frank">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>9</td>
+      <td>grace</td>
+      <td>grace</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/9/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="grace">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>10</td>
+      <td>heidi</td>
+      <td>heidi</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/10/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="heidi">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>11</td>
+      <td>ivan</td>
+      <td>ivan</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/11/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="ivan">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>12</td>
+      <td>judy</td>
+      <td>judy</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/12/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="judy">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>13</td>
+      <td>kate</td>
+      <td>kate</td>
+      <td></td>
+      <td>正常</td>
+      <td>
+        <details>
+          <summary class="btn sm ghost">编辑</summary>
+          <form method="post" action="/admin/customers/13/edit"
+                style="margin-top:10px;min-width:220px">
+            <div class="field">
+              <label>姓名</label>
+              <input name="real_name" value="kate">
+            </div>
+            <div class="field">
+              <label>电话</label>
+              <input name="phone" value="" inputmode="numeric">
+              <div class="hint">选填，6~20 位数字</div>
+            </div>
+            <button class="btn sm" type="submit">保存</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="footer">基于 SeekDB 的智能宠物店管理系统 · 课程作业三</footer>
+</body>
+</html>
